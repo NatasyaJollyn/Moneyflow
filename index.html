@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MoneyFlow — A clean personal finance tracker to manage income and expenses with beautiful visualizations." />
+  <title>MoneyFlow — Personal Finance Tracker</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <span class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="14" cy="14" r="14" fill="url(#logoGrad)"/>
+            <path d="M8 14.5C8 11.46 10.46 9 13.5 9H15C17.76 9 20 11.24 20 14C20 16.76 17.76 19 15 19H13.5" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M13.5 19C10.46 19 8 16.54 8 13.5" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M14 7V9M14 19V21" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#4ade80"/>
+                <stop offset="1" stop-color="#22c55e"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="logo-text">Money<span class="logo-accent">Flow</span></span>
+      </div>
+      <div class="nav-links">
+        <a href="#dashboard" class="nav-link active" id="nav-dashboard">Dashboard</a>
+        <a href="#about" class="nav-link" id="nav-about">About</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== MAIN ===== -->
+  <main class="main-content">
+
+    <!-- DASHBOARD SECTION -->
+    <section id="dashboard" class="section">
+      <div class="container">
+
+        <!-- Summary Cards -->
+        <div class="summary-cards" id="summary-cards">
+          <div class="card card-balance" id="card-balance">
+            <div class="card-label">Total Balance</div>
+            <div class="card-value" id="balance-amount">Rp 0</div>
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3H8a2 2 0 00-2 2v2h12V5a2 2 0 00-2-2z"/></svg>
+            </div>
+          </div>
+          <div class="card card-income" id="card-income">
+            <div class="card-label">Total Income</div>
+            <div class="card-value" id="income-amount">Rp 0</div>
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
+          </div>
+          <div class="card card-expense" id="card-expense">
+            <div class="card-label">Total Expense</div>
+            <div class="card-value" id="expense-amount">Rp 0</div>
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Grid: Form + Chart -->
+        <div class="main-grid">
+
+          <!-- Add Transaction Form -->
+          <div class="panel panel-form">
+            <h2 class="panel-title">Add Transaction</h2>
+            <form id="transaction-form" autocomplete="off">
+              <div class="form-group">
+                <label for="description">Description</label>
+                <input type="text" id="description" placeholder="e.g. Lunch, Salary…" required />
+              </div>
+              <div class="form-group">
+                <label for="amount">Amount</label>
+                <div class="amount-wrapper">
+                  <span class="currency-prefix">Rp</span>
+                  <input type="number" id="amount" placeholder="0" step="any" required />
+                </div>
+                <p class="form-hint">Positive = Income &nbsp;|&nbsp; Negative = Expense</p>
+              </div>
+              <div class="form-group">
+                <label for="category">Category</label>
+                <select id="category">
+                  <option value="Food & Drink">🍜 Food & Drink</option>
+                  <option value="Transport">🚗 Transport</option>
+                  <option value="Shopping">🛍️ Shopping</option>
+                  <option value="Entertainment">🎮 Entertainment</option>
+                  <option value="Health">💊 Health</option>
+                  <option value="Education">📚 Education</option>
+                  <option value="Salary">💰 Salary</option>
+                  <option value="Freelance">💻 Freelance</option>
+                  <option value="Investment">📈 Investment</option>
+                  <option value="Other">✨ Other</option>
+                </select>
+              </div>
+              <button type="submit" class="btn-submit" id="submit-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add Transaction
+              </button>
+            </form>
+          </div>
+
+          <!-- Chart -->
+          <div class="panel panel-chart">
+            <h2 class="panel-title">Overview</h2>
+            <div class="chart-container">
+              <canvas id="flowChart"></canvas>
+              <div class="chart-center-label" id="chart-center">
+                <span class="chart-center-value" id="chart-net">Rp 0</span>
+                <span class="chart-center-sub">Net Balance</span>
+              </div>
+            </div>
+            <div class="chart-legend">
+              <div class="legend-item">
+                <span class="legend-dot income-dot"></span>
+                <span>Income</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-dot expense-dot"></span>
+                <span>Expense</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Transactions Section -->
+        <div class="panel panel-list">
+          <div class="list-header">
+            <h2 class="panel-title">Transactions</h2>
+            <div class="filter-buttons" id="filter-buttons">
+              <button class="filter-btn active" data-filter="all" id="filter-all">All</button>
+              <button class="filter-btn" data-filter="income" id="filter-income">Income</button>
+              <button class="filter-btn" data-filter="expense" id="filter-expense">Expense</button>
+            </div>
+          </div>
+
+          <!-- Search -->
+          <div class="search-wrapper">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Search transactions…" />
+          </div>
+
+          <ul class="transaction-list" id="transaction-list">
+            <!-- Items injected by JS -->
+          </ul>
+
+          <div class="empty-state" id="empty-state">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3H8a2 2 0 00-2 2v2h12V5a2 2 0 00-2-2z"/></svg>
+            <p>No transactions yet. Add one above!</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section about-section">
+      <div class="container about-container">
+        <div class="about-badge">About</div>
+        <h2 class="about-title">What is MoneyFlow?</h2>
+        <p class="about-desc">MoneyFlow is a sleek personal finance tracker built for those who want clarity over their money. Track income, monitor spending, visualize trends — all stored locally in your browser, no sign-up required.</p>
+        <div class="about-features">
+          <div class="about-feat">
+            <span class="feat-icon">📊</span>
+            <div>
+              <strong>Visual Overview</strong>
+              <p>Doughnut chart updates live as you add transactions.</p>
+            </div>
+          </div>
+          <div class="about-feat">
+            <span class="feat-icon">🔒</span>
+            <div>
+              <strong>Private & Local</strong>
+              <p>All data lives in your browser's localStorage — zero servers.</p>
+            </div>
+          </div>
+          <div class="about-feat">
+            <span class="feat-icon">⚡</span>
+            <div>
+              <strong>Instant Updates</strong>
+              <p>Balance, chart, and list refresh the moment you submit.</p>
+            </div>
+          </div>
+        </div>
+        <p class="about-credit">Built with ❤️ as a portfolio project · MoneyFlow v1.0</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- JS -->
+  <script src="app.js"></script>
+</body>
+</html>
